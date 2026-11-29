@@ -1,17 +1,13 @@
 import java.util.Scanner;
 
-
 public class Kafe09 {
-
 
     public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
-
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
-
 
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
@@ -24,29 +20,37 @@ public class Kafe09 {
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
 
-
     public static int hitungTotalHarga09(int pilihanMenu, int banyakItem) {
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
-
 
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
     }
 
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Menu("Andi", true);
 
+        int totalSemua = 0;
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
+        while (true) {
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan (0 untuk selesai): ");
+            int pilihanMenu = sc.nextInt();
 
+            if (pilihanMenu == 0) {
+                break;
+            }
 
-        hitungTotalHarga09(pilihanMenu, banyakItem);
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = sc.nextInt();
 
+            int totalBayar = hitungTotalHarga09(pilihanMenu, banyakItem);
+            System.out.println("Total harga menu ini: Rp" + totalBayar);
+
+            totalSemua += totalBayar;
+        }
+
+        System.out.println("\nTotal keseluruhan pesanan Anda: Rp" + totalSemua);
 
         sc.close();
     }
