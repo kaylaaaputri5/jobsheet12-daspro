@@ -5,7 +5,7 @@ public class Kafe09 {
 
 
     public static void Menu(String namaPelanggan, boolean isMember) {
-        System.out.println("Selamat Datang, " + namaPelanggan + "!");
+        System.out.println("Selamat datang, " + namaPelanggan + "!");
 
 
         if (isMember) {
@@ -45,10 +45,9 @@ public class Kafe09 {
         int banyakItem = sc.nextInt();
 
 
-        int totalBayar = hitungTotalHarga09(pilihanMenu, banyakItem);
+        hitungTotalHarga09(pilihanMenu, banyakItem);
 
 
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
         sc.close();
     }
 }
