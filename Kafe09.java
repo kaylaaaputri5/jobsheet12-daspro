@@ -50,7 +50,7 @@ public class Kafe09 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         boolean isMember = true;
-        Menu("Andi", isMember);
+        Menu("Rika", false);
 
         int totalSemua = 0;
 
